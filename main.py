@@ -28,6 +28,8 @@ def validate(entry: str) -> str:
     for detail in ("resolution", "snacking after midnight", "cake", "11:58"):
         if detail not in entry:
             raise ValueError(f"entry is missing the detail: {detail}")
+    if "time management" not in entry:
+        raise ValueError("entry is missing the punchline: time management")
     entry.encode("utf-8")  # must be encodable as UTF-8
     return entry
 
